@@ -1,2 +1,5 @@
-# numerical-analysis-1
-Numerical Analysis 1: videos, solved exercises and a lab for students. By Bouzidi Ahmed Djamal Eddine.
+# Numerical Analysis 1
+
+A study app for the phone: videos, solved worksheets, hints, a lab and a quiz.
+
+Bouzidi Ahmed Djamal Eddine
