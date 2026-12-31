@@ -34,7 +34,7 @@ const home=()=>{const d=doneN(),t=parts(),open=ALL.filter(p=>!S.done[p.id]&&(S.s
  <li><a href="#summary"><span class="dot full"></span><span>Summary sheets<small>All the formulas, one page for each worksheet</small></span></a></li>
  <li><a href="#notation"><span class="dot full"></span><span>Notation<small>What each symbol means</small></span></a></li>
  <li><a href="#offline"><span class="dot full"></span><span>Study without internet<small>Save the videos on your phone</small></span></a></li></ul>
- <p class="count" style="margin-top:20px">Bouzidi Ahmed Djamal Eddine. Numerical Analysis 1.<br>Your progress stays on this phone.</p></div>`};
+ <p class="count" style="margin-top:20px">Bouzidi Ahmed Djamal Eddine. Numerical Analysis 1.<br>Your progress stays on this phone. The app counts visits, without names.</p></div>`};
 /* ---------- the list, then one problem ---------- */
 const vItem=v=>`<li><a href="#${v.id}"><img class="thumb" src="media/${v.file}.jpg" alt="" loading="lazy" width="104" height="59"><span>${v.title}<small>${v.time}${S.vid[v.id]?', done':''}</small></span></a></li>`;
 const pItem=p=>`<li><a href="#${p.id}"><span class="dot ${S.done[p.id]?'full':S.step[p.id]||S.hint[p.id]?'half':''}"></span><span>${p.title}${p.star?`<small>${['','Easy','Medium','Difficult'][p.star]}</small>`:''}</span>${S.done[p.id]?'<small>Done</small>':''}</a></li>`;
@@ -219,7 +219,17 @@ $('sheet').querySelector('div').innerHTML=notes();$('sym').onclick=()=>{$('sheet
 const show=()=>{const h=location.hash.slice(1)||'home',p=ALL.find(q=>q.id===h),v=C.videos.find(q=>q.id===h);leave?.();leave=null;view.onclick=view.oninput=view.onkeydown=view.onchange=null;const cm=/^ch([123])$/.exec(h),wm=/^ws([123])$/.exec(h);if(wm){S.sheet=+wm[1];save()}if(p)S.sheet=p.sheet.n;
  const [f,t,tab]=p?[()=>problem(p),p.title,'exercises']:v?[()=>video(v),v.title,'videos']:cm?[()=>chapter(+cm[1]),CH[cm[1]],'home']:wm?[exercises,'Exercises','exercises']:({exercises:[exercises,'Exercises'],offline:[offline,'Study without internet','home'],lab:[lab,'Lab'],videos:[videos,'Videos'],quiz:[quiz,'Quiz'],notation:[()=>{view.innerHTML=`<div class="in">${notes()}</div>`},'Notation','home'],summary:[summary,'Summary sheets','home']}[h]||[home,'Numerical Analysis 1','home']);
  $('head').innerHTML=t;$('sym').hidden=h==='notation';$('back').hidden=!(p||v||cm||h==='summary'||h==='notation'||h==='offline');$('back').onclick=()=>{location.hash=tab};
- document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(tab||h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});f();view.scrollTop=0};
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(tab||h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});f();view.scrollTop=0;
+ const n=x=>x.replace(/<[^>]*>/g,'');tally('/'+(p||v||cm||wm||h&&h in PAGES?h:'home'),p?`Worksheet ${p.sheet.n}: ${n(p.title)}`:v?'Video: '+n(v.title):cm?`Chapter ${cm[1]}`:n(t))};
+const PAGES={exercises:1,offline:1,lab:1,videos:1,quiz:1,notation:1,summary:1};
+/* ---------- visits are counted without names or cookies (goatcounter.com), only at the final address ---------- */
+let queue=[],asked=false;const live=/github\.io$/.test(location.hostname);
+function send(){const g=window.goatcounter;if(g?.count){queue.splice(0).forEach(x=>{try{g.count(x)}catch(e){}});return}
+ if(asked||navigator.onLine===false)return;asked=true;window.goatcounter={no_onload:true};
+ const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://bouzidi-na1.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';s.onload=send;s.onerror=()=>{asked=false;s.remove()};document.head.append(s)}
+function tally(path,title,event=false){if(!live||navigator.onLine===false)return;queue.push({path,title,event});if(queue.length>20)queue.shift();send()}
+addEventListener('appinstalled',()=>tally('installed','The app was installed',true));
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)tally('opened-from-icon','Opened from the icon on the phone',true);
 addEventListener('hashchange',show);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,h:location.hash}));
 const start=d=>{if(d?.S&&!localStorageOk())Object.assign(S,d.S);show()};const localStorageOk=()=>{try{return!!localStorage[KEY]}catch(e){return false}};
