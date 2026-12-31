@@ -126,3 +126,9 @@ figure{margin:14px 0}figure img{width:100%;background:#fff;border-radius:10px;pa
 .play .msg{margin-top:0}
 main img{max-width:100%}.fold>div img{width:100%;background:#fff;border-radius:10px;padding:8px}.fold .thumb,.list .thumb{padding:0;width:104px}
 .fold>div>div,.fold .recall,.fold .method{overflow-x:auto}
+
+.pick{display:grid;gap:8px;margin-bottom:20px}
+.pick button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:14px;background:none;padding:9px 14px;font-size:16px;font-weight:500}
+.pick b{font-size:20px;min-width:14px}.pick small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.pick [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero .where{margin:10px auto 0}.hero .alt{margin-top:14px;color:#fff;border-color:#7f9be6}
